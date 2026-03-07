@@ -3,6 +3,7 @@
 import React, { useState, useEffect } from "react";
 import { useRouter } from "next/navigation"
 import Link from "next/link";
+import { buildApiUrl } from "../../utils/apiUrl";
 import "./Home.scss";
 
 const Home = () => {
@@ -31,7 +32,7 @@ const Home = () => {
 
     const createGuestSession = async () => {
         try {
-            const res = await fetch("http://127.0.0.1:8000/api/users/csrf-and-session/", {
+            const res = await fetch(buildApiUrl("/api/users/csrf-and-session/"), {
                 method: "GET",
                 credentials: "include",
             });

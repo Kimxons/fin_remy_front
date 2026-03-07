@@ -17,7 +17,7 @@ const MAX_PENDING_ATTACHMENTS = 5;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const PAYMENT_TRACKING_KEY = "pendingPaymentJobId"
 const MIN_PASSWORD_LENGTH = 8
-const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000"
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "/api-proxy"
 
 const toAbsoluteUrl = (value) => {
   if (!value || typeof value !== "string") return ""

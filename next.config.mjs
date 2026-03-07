@@ -1,4 +1,6 @@
 /** @type {import('next').NextConfig} */
+const backendTarget = process.env.API_PROXY_TARGET || "http://127.0.0.1:8000";
+
 const nextConfig = {
   typescript: {
     ignoreBuildErrors: true,
@@ -23,6 +25,14 @@ const nextConfig = {
   compress: true,
   // Power optimization
   poweredByHeader: false, // Remove X-Powered-By header for security
+  async rewrites() {
+    return [
+      {
+        source: "/api-proxy/:path*",
+        destination: `${backendTarget}/:path*`,
+      },
+    ];
+  },
 }
 
 export default nextConfig

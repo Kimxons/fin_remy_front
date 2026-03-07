@@ -17,6 +17,7 @@ import {
   Sparkles,
   Phone,
 } from "lucide-react";
+import { buildApiUrl } from "../../utils/apiUrl";
 import "./Register.scss";
 
 const Register = () => {
@@ -50,7 +51,7 @@ const Register = () => {
 
     const createGuestSession = async () => {
         try {
-            const res = await fetch("http://127.0.0.1:8000/api/users/csrf-and-session/", {
+            const res = await fetch(buildApiUrl("/api/users/csrf-and-session/"), {
                 method: "GET",
                 credentials: "include",
             });
@@ -132,7 +133,7 @@ const Register = () => {
     }
 
     try {
-      const endpoint = "http://127.0.0.1:8000/api/users/onboarding/onboard_freelancer/";
+      const endpoint = buildApiUrl("/api/users/onboarding/onboard_freelancer/");
       const payload = {
         email,
         password,

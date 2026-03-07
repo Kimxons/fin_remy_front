@@ -9,7 +9,7 @@ import JobSubmissionForm from "../../components/JobSubmissionForm"
 import "./Job.scss"
 
 export default function Job() {
-  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000"
+  const API_BASE_URL = process.env.NEXT_PUBLIC_API_BASE_URL || "/api-proxy"
   const { id } = useParams()
   const router = useRouter()
   const queryClient = useQueryClient()

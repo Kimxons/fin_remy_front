@@ -6,7 +6,7 @@ import Link from "next/link";
 import { clearAuthSessionCookie } from "../../utils/cookies";
 import "./Navbar.scss";
 
-const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "http://127.0.0.1:8000";
+const API_BASE = process.env.NEXT_PUBLIC_API_BASE_URL || "/api-proxy";
 
 const Navbar = () => {
   const [user, setUser] = useState(null);
